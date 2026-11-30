@@ -21,34 +21,51 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown(
+    """
+    <style>
+
+    div[data-testid="stMainBlockContainer"] {
+        padding-top: 1rem;
+    }
+
+    h1 {
+        margin-bottom: 0.25rem;
+    }
+
+    h2 {
+        margin-top: 0.5rem;
+        margin-bottom: 0.25rem;
+    }
+
+    h3 {
+        margin-top: 0rem;
+        margin-bottom: 0.15rem;
+    }
+
+    div[data-testid="stAlert"] {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    div[data-testid="stSlider"] {
+        margin-bottom: -2rem;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
 st.title("Website Journey Analysis Demo")
 
 st.write(
     """
-    This interactive demonstration simulates visitor journeys through
-    **Summit Outfitters**, a synthetic ecommerce website created to
-    demonstrate website journey analysis.
-
-    The site contains product categories, individual products, search,
-    sale, support, account, cart, checkout, and other common ecommerce
-    pages. Connections between pages define the site's structure and
-    determine where a visitor can move from each page.
-
-    Each simulated visitor is assigned a **User Type** and **Buyer Intent**.
-    These characteristics influence the probability of the visitor's next
-    action. The site's structure then determines which of those actions are
-    actually available, producing an individual journey from landing page
-    through conversion or exit.
-
-    Use the controls below to change the number and mix of visitors, then
-    select **Run Simulation**. A single simulation creates all visitor
-    journeys and produces the complete Journey Analysis report.
+    This interactive demonstration simulates visitor journeys through Summit Outfitters, a synthetic 
+    ecommerce website. Each visitor is assigned a User Type and Buyer Intent that influence behavior. 
+    Adjust the visitor mix below, then select Run Simulation to generate the journeys and analysis report.
     """
 )
-
-st.write("")
-st.write("")
 
 st.header("Simulation Settings")
 
@@ -61,103 +78,105 @@ number_of_visitors = st.slider(
     key="number_of_visitors"
 )
 
-st.write(f"Simulation will create **{number_of_visitors:,} visitors**.")
+st.write("")
 
-st.subheader("User Type Distribution")
+col1, col2 = st.columns(2)
 
-browser = st.slider(
-    "Browser",
-    min_value=0,
-    max_value=100,
-    value=35,
-    step=5,
-    key="browser"
-)
+# --------------------------------------------------
+# User Type Distribution
+# --------------------------------------------------
 
-researcher = st.slider(
-    "Researcher",
-    min_value=0,
-    max_value=100,
-    value=30,
-    step=5,
-    key="researcher"
-)
+with col1:
 
-deal_seeker = st.slider(
-    "Deal Seeker",
-    min_value=0,
-    max_value=100,
-    value=20,
-    step=5,
-    key="deal_seeker"
-)
+    st.subheader("User Type Distribution")
 
-direct_shopper = st.slider(
-    "Direct Shopper",
-    min_value=0,
-    max_value=100,
-    value=15,
-    step=5,
-    key="direct_shopper"
-)
-
-user_type_total = (
-    browser
-    + researcher
-    + deal_seeker
-    + direct_shopper
-)
-
-if user_type_total == 100:
-    st.success(f"Total: {user_type_total}%")
-else:
-    st.error(
-        f"Total: {user_type_total}% — "
-        "User Type Distribution must equal 100%."
+    browser = st.slider(
+        "Browser",
+        min_value=0,
+        max_value=100,
+        value=35,
+        step=5,
+        key="browser"
     )
 
-st.subheader("Buyer Intent Distribution")
-
-low_intent = st.slider(
-    "Low",
-    min_value=0,
-    max_value=100,
-    value=30,
-    step=5,
-    key="low_intent"
-)
-
-medium_intent = st.slider(
-    "Medium",
-    min_value=0,
-    max_value=100,
-    value=40,
-    step=5,
-    key="medium_intent"
-)
-
-high_intent = st.slider(
-    "High",
-    min_value=0,
-    max_value=100,
-    value=30,
-    step=5,
-    key="high_intent"
-)
-
-buyer_intent_total = (
-    low_intent
-    + medium_intent
-    + high_intent
-)
-
-if buyer_intent_total == 100:
-    st.success(f"Total: {buyer_intent_total}%")
-else:
-    st.error(
-        f"Total: {buyer_intent_total}% — "
-        "Buyer Intent Distribution must equal 100%."
+    researcher = st.slider(
+        "Researcher",
+        min_value=0,
+        max_value=100,
+        value=30,
+        step=5,
+        key="researcher"
     )
+
+    deal_seeker = st.slider(
+        "Deal Seeker",
+        min_value=0,
+        max_value=100,
+        value=20,
+        step=5,
+        key="deal_seeker"
+    )
+
+    direct_shopper = st.slider(
+        "Direct Shopper",
+        min_value=0,
+        max_value=100,
+        value=15,
+        step=5,
+        key="direct_shopper"
+    )
+
+    user_type_total = (
+        browser
+        + researcher
+        + deal_seeker
+        + direct_shopper
+    )
+
+# --------------------------------------------------
+# Buyer Intent Distribution
+# --------------------------------------------------
+
+with col2:
+
+    st.subheader("Buyer Intent Distribution")
+
+    low_intent = st.slider(
+        "Low",
+        min_value=0,
+        max_value=100,
+        value=30,
+        step=5,
+        key="low_intent"
+    )
+
+    medium_intent = st.slider(
+        "Medium",
+        min_value=0,
+        max_value=100,
+        value=40,
+        step=5,
+        key="medium_intent"
+    )
+
+    high_intent = st.slider(
+        "High",
+        min_value=0,
+        max_value=100,
+        value=30,
+        step=5,
+        key="high_intent"
+    )
+
+    buyer_intent_total = (
+        low_intent
+        + medium_intent
+        + high_intent
+    )
+
+# --------------------------------------------------
+# Build distributions
+# --------------------------------------------------
 
 user_type_distribution = {
     "browser": browser / 100,
@@ -177,15 +196,38 @@ inputs_valid = (
     and buyer_intent_total == 100
 )
 
-col1, col2 = st.columns(2)
+
+# --------------------------------------------------
+# Controls
+# --------------------------------------------------
+
+st.write("")
+
+col1, col2, col3, col4 = st.columns([2, 1, 2, 1])
 
 with col1:
+    if user_type_total == 100:
+        st.success(f"User Type Total: {user_type_total}%")
+    else:
+        st.error(
+            f"User Type Total: {user_type_total}%"
+        )
+
+with col2:
     st.button(
         "Reset to Defaults",
         on_click=reset_simulation_settings
     )
 
-with col2:
+with col3:
+    if buyer_intent_total == 100:
+        st.success(f"Buyer Intent Total: {buyer_intent_total}%")
+    else:
+        st.error(
+            f"Buyer Intent Total: {buyer_intent_total}%"
+        )
+
+with col4:
     run_button = st.button(
         "Run Simulation",
         disabled=not inputs_valid,
