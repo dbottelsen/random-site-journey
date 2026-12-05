@@ -18,6 +18,7 @@ if "journeys" not in st.session_state:
         "No simulation has been run yet. "
         "Return to the Simulation Setup screen and run a simulation."
     )
+    st.stop()
 else:
     journeys = st.session_state.journeys
 
