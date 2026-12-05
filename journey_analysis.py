@@ -351,6 +351,10 @@ def build_step_sankey(
 
     values = summary["count"].tolist()
 
+    # --------------------------------------------------
+    # Node positions
+    # --------------------------------------------------
+
     x_positions = []
 
     for node in all_nodes:
@@ -363,34 +367,41 @@ def build_step_sankey(
 
         x_positions.append(x)
 
-        node_colors = []
+    # --------------------------------------------------
+    # Node colors
+    # --------------------------------------------------
+
+    node_colors = []
+
+    color_map = {
+        "home": "#4EA3D8",
+        "category": "#5BC85B",
+        "product": "#F5A623",
+        "sale": "#FF8C42",
+        "recommendation": "#9B6FD3",
+        "search": "#35B7C8",
+        "search_results": "#F2C94C",
+        "support": "#E85D75",
+        "account": "#8A8A8A",
+        "cart": "#38B2AC",
+        "checkout_shipping": "#E9789B",
+        "checkout_payment": "#E9789B",
+        "checkout_review": "#E9789B",
+        "confirmation": "#A56CC1",
+        "exit": "#777777"
+    }   
 
     for node in all_nodes:
 
         page_type = node.split(": ", 1)[1]
 
-        color_map = {
-            "home": "#9ECAE1",
-            "category": "#A1D99B",
-            "product": "#FDD0A2",
-            "sale": "#FDC086",
-            "recommendation": "#C7B9E8",
-            "search": "#9EDAE5",
-            "search_results": "#F6D88A",
-            "support": "#F4A6A6",
-            "account": "#C7C7C7",
-            "cart": "#A6D8D8",
-            "checkout_shipping": "#F4B6C2",
-            "checkout_payment": "#F4B6C2",
-            "checkout_review": "#F4B6C2",
-            "confirmation": "#D9B8E8",
-            "exit": "#C7C7C7"
-        }
-
         node_colors.append(
             color_map.get(page_type, "#D0D0D0")
         )
 
+    # --------------------------------------------------
+    # Build Sankey
+    # --------------------------------------------------
 
     fig = go.Figure(
         data=[
@@ -404,14 +415,15 @@ def build_step_sankey(
                     pad=15,
                     thickness=18,
                     line=dict(
-                        color="#888888",
+                        color="black",
                         width=1
                     )
                 ),
 
                 textfont=dict(
-                    color="#24324A",
-                    size=12
+                    color="#000000",
+                    size=15,
+                    family="Arial Black"
                 ),
 
                 link=dict(
@@ -428,7 +440,7 @@ def build_step_sankey(
             f"Summit Outfitters Visitor Journeys "
             f"— Steps 0 to {max_step}"
         ),
-        font_size=12,
+        font_size=18,
         width=1400,
         height=800
     )
